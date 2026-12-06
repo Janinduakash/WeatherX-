@@ -1,5 +1,5 @@
 
-GET HTML ELEMENTS
+// GET HTML ELEMENTS
 
 
 const cityInput = document.getElementById("cityInput");
@@ -18,7 +18,6 @@ const visibility = document.getElementById("visibility");
 
 const sunrise = document.getElementById("sunrise");
 const sunset = document.getElementById("sunset");
-
 
 
 // WEATHER DESCRIPTION
@@ -289,7 +288,7 @@ locationBtn.addEventListener("click", function () {
 
 
 
-// 8. DEFAULT WEATHER
+// DEFAULT WEATHER
 
 
 // Load Colombo weather when app opens
