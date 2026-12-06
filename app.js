@@ -1,7 +1,6 @@
 
-// =====================================
-// 1. GET HTML ELEMENTS
-// =====================================
+GET HTML ELEMENTS
+
 
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
@@ -21,9 +20,9 @@ const sunrise = document.getElementById("sunrise");
 const sunset = document.getElementById("sunset");
 
 
-// =====================================
-// 2. WEATHER DESCRIPTION
-// =====================================
+
+// WEATHER DESCRIPTION
+
 
 function getWeatherDescription(code) {
 
@@ -41,9 +40,9 @@ function getWeatherDescription(code) {
 }
 
 
-// =====================================
-// 3. SEARCH CITY
-// =====================================
+
+// SEARCH CITY
+
 
 async function searchWeather() {
 
@@ -101,9 +100,7 @@ async function searchWeather() {
 }
 
 
-// =====================================
-// 4. GET WEATHER DATA
-// =====================================
+
 
 async function getWeather(lat, lon, name, country) {
 
@@ -163,7 +160,7 @@ async function getWeather(lat, lon, name, country) {
             { hour: "2-digit", minute: "2-digit" }
         );
 
-    // Update date
+
     document.getElementById("date").textContent =
         new Date(data.current.time).toLocaleDateString(
             "en-US",
@@ -175,15 +172,12 @@ async function getWeather(lat, lon, name, country) {
             }
         );
 
-    // Update 5 day forecast
+
     updateForecast(data.daily);
 
 }
 
 
-// =====================================
-// 5. UPDATE 5 DAY FORECAST
-// =====================================
 
 function updateForecast(daily) {
 
@@ -232,15 +226,12 @@ function updateForecast(daily) {
 }
 
 
-// =====================================
-// 6. SEARCH BUTTON
-// =====================================
 
 searchBtn.addEventListener("click", searchWeather);
 
 
 // Enter key
-cityInput.addEventListener("keydown", function(event) {
+cityInput.addEventListener("keydown", function (event) {
 
     if (event.key === "Enter") {
         searchWeather();
@@ -249,11 +240,9 @@ cityInput.addEventListener("keydown", function(event) {
 });
 
 
-// =====================================
-// 7. CURRENT LOCATION
-// =====================================
 
-locationBtn.addEventListener("click", function() {
+
+locationBtn.addEventListener("click", function () {
 
     if (!navigator.geolocation) {
 
@@ -264,7 +253,7 @@ locationBtn.addEventListener("click", function() {
 
     navigator.geolocation.getCurrentPosition(
 
-        async function(position) {
+        async function (position) {
 
             const lat = position.coords.latitude;
             const lon = position.coords.longitude;
@@ -288,7 +277,7 @@ locationBtn.addEventListener("click", function() {
 
         },
 
-        function() {
+        function () {
 
             alert("Please allow location permission.");
 
@@ -299,9 +288,9 @@ locationBtn.addEventListener("click", function() {
 });
 
 
-// =====================================
+
 // 8. DEFAULT WEATHER
-// =====================================
+
 
 // Load Colombo weather when app opens
 
